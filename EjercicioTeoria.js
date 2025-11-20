@@ -1,692 +1,240 @@
-const ex03 = () => {
-  let num = parseFloat(prompt("Digite un número decimal"));
-  alert(`${Math.floor(num)}\n${Math.ceil(num)}\n${Math.round(num)}`);
-};
-
-const ex04 = () => {
-  const numeroAleatorio = (min, max) => {
-    return Math.round(Math.random() * (max - min) + min);
-  };
-
-  let max = parseInt(prompt("Digite el máximo"));
-  let min = parseInt(prompt("Digite el mínimo"));
-
-  alert(numeroAleatorio(min, max));
-};
-
-const ex05 = () => {
-  const lanzarDado = () => {
-    return Math.round(Math.random() * (6 - 1) + 1);
-  };
-  alert(lanzarDado() + lanzarDado());
-};
-
-const ex06 = () => {
-  let num = parseFloat(prompt("Digite un número"));
-  alert(
-    `Cuadrado ${Math.pow(num, 2)}\nCubo ${Math.pow(num, 3)}\nRaiz ${Math.sqrt(num)}`,
-  );
-};
-
-const ex07 = () => {
-  const gradosARadianes = (grados) => {
-    let radianes = (Math.PI * grados) / 180;
-    alert(`Seno ${Math.sin(radianes)}\nCoseno ${Math.cos(radianes)}`);
-    return radianes;
-  };
-  const radianesAGrados = (radianes) => {
-    let grados = (radianes * 180) / Math.PI;
-    return grados;
-  };
-
-  let angulo = parseFloat(prompt("Digite un ángulo en grados sexagesimales"));
-  let radianes = gradosARadianes(angulo);
-  alert(
-    `Radianes ${radianes}\nSexagesimales(errores de redondeo) ${radianesAGrados(radianes)}`,
-  );
-};
-
-const ex08 = () => {
-  const generarContraseña = () => {
-    let pass = "";
-    for (let i = 0; i < 6; i++) {
-      pass += Math.round(Math.random() * 9);
-    }
-    return pass;
-  };
-  alert(generarContraseña());
-};
-
-const ex09 = () => {
-  const calcularDistancia = (x1, y1, x2, y2) => {
-    return Math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2);
-  };
-  let x1 = parseFloat(
-    prompt("Digite el valor en el eje x de la primera coordenada"),
-  );
-  let y1 = parseFloat(
-    prompt("Digite el valor en el eje y de la primera coordenada"),
-  );
-  let x2 = parseFloat(
-    prompt("Digite el valor en el eje x de la segunda coordenada"),
-  );
-  let y2 = parseFloat(
-    prompt("Digite el valor en el eje y de la segunda coordenada"),
-  );
-
-  let entre = calcularDistancia(x1, y1, x2, y2);
-  let origen =
-    calcularDistancia(x1, y1, 0, 0) + calcularDistancia(x2, y2, 0, 0);
-  alert(`Distancia entre ellos ${entre}\nSuma al origen ${origen}`);
-};
-
-const ex10 = () => {
-  let calificaciones = [19, 2, 17, 5, 10];
-  let maximo = Math.max(...calificaciones);
-  let normalizadas = [];
-  for (let i = 0; i < calificaciones.length; i++) {
-    normalizadas[i] = calificaciones[i] / maximo;
-  }
-  alert(normalizadas);
-};
-
-const ex11 = () => {
-  class Producto {
-    #precio;
-    #stock;
-    #nombre;
-
-    constructor(nombre, precio, stock) {
-      this.#nombre = nombre;
-      this.#precio = precio;
-      this.#stock = stock;
-    }
-    venta(cantidad) {
-      if (cantidad > this.#stock) {
-        console.log("No se pudo realizar la venta, no hay stock suficiente");
-        return;
-      }
-      this.#stock -= cantidad;
-      console.log("Se realizo la venta correctamente");
-    }
-    set nombre(nombre) {
-      this.#nombre = nombre;
-    }
-    get nombre() {
-      return this.#nombre;
-    }
-    set precio(precio) {
-      if (precio < 0) {
-        console.log(
-          "No se coloco el precio, el argumento debe de ser positivo",
-        );
-        return;
-      }
-      this.#precio = precio;
-    }
-    get precio() {
-      return "$" + parseFloat(this.#precio).toFixed(2);
-    }
-    set stock(cantidad) {
-      if (cantidad < 0) {
-        console.log("No se coloco el stock, el argumento debe de ser positivo");
-        return;
-      }
-      this.#stock = cantidad;
-    }
-    get stock() {
-      return this.#stock;
-    }
-  }
-
-  const arroz = new Producto("Arroz", 1.2, 100);
-  console.log(arroz.stock);
-  arroz.venta(101);
-  console.log(arroz.stock);
-  arroz.venta(90);
-  console.log(arroz.stock);
-  console.log(arroz.precio);
-  arroz.precio = -12;
-  console.log(arroz.precio);
-  arroz.precio = 2;
-  console.log(arroz.precio);
-  console.log(arroz.stock);
-  arroz.stock = -23;
-  console.log(arroz.stock);
-  arroz.stock = 1000;
-  console.log(arroz.stock);
-};
-
-const ex12 = () => {
-  class Producto {
-    #precio;
-    #stock;
-    #nombre;
-
-    constructor(nombre, precio, stock) {
-      this.#nombre = nombre;
-      this.#precio = precio;
-      this.#stock = stock;
-    }
-    venta(cantidad) {
-      if (cantidad > this.#stock) {
-        console.log("No se pudo realizar la venta, no hay stock suficiente");
-        return;
-      }
-      this.#stock -= cantidad;
-      console.log("Se realizo la venta correctamente");
-    }
-    set nombre(nombre) {
-      this.#nombre = nombre;
-    }
-    get nombre() {
-      return this.#nombre;
-    }
-    set precio(precio) {
-      parseFloat(precio).toFixed(2);
-      if (precio < 0) {
-        console.log(
-          "No se coloco el precio, el argumento debe de ser positivo",
-        );
-        return;
-      }
-      this.#precio = precio;
-    }
-    get precio() {
-      return "$" + parseFloat(this.#precio).toFixed(2);
-    }
-    set stock(cantidad) {
-      if (cantidad < 0) {
-        console.log("No se coloco el stock, el argumento debe de ser positivo");
-        return;
-      }
-      this.#stock = cantidad;
-    }
-    get stock() {
-      return this.#stock;
-    }
-  }
-
-  let prod = new Producto("Mani", 10, 100);
-  console.log(prod.precio);
-
-  prod.precio = "120.5";
-  console.log(prod.precio);
-};
-
-const ex13 = () => {
-  class Figura {
-    area() {}
-    perimetro() {}
-  }
-
-  class Cuadrado extends Figura {
-    lado;
-    constructor(lado) {
-      super();
-      this.lado = lado;
-    }
-
-    area() {
-      return this.lado ** 2;
-    }
-    perimetro() {
-      return this.lado * 4;
-    }
-  }
-
-  class Triangulo extends Figura {
-    base;
-    altura;
-    constructor(lado1, lado2, lado3) {
-      super();
-      this.lados = [lado1, lado2, lado3];
-      this.semi = (this.lados[0] + this.lados[1] + this.lados[2]) / 2;
-    }
-
-    area() {
-      return Math.sqrt(
-        this.semi *
-          (this.semi - this.lados[0]) *
-          (this.semi - this.lados[1]) *
-          (this.semi - this.lados[2]),
-      );
-    }
-
-    perimetro() {
-      return this.semi * 2;
-    }
-  }
-
-  let cuadrado = new Cuadrado(5);
-  let triangulo = new Triangulo(5, 10, 8);
-
-  console.log(cuadrado.area());
-  console.log(cuadrado.perimetro());
-  console.log(triangulo.area());
-  console.log(triangulo.perimetro());
-};
-
-const ex14 = () => {
-  class Usuario {
-    nombre;
-    email;
-
-    constructor(nombre, email) {
-      this.nombre = nombre;
-      this.email = email;
-    }
-    mostrarInfo() {
-      console.log("Nombre: " + this.nombre + "\nEmail: " + this.email);
-    }
-  }
-
-  class Cliente extends Usuario {
-    #fidelidad;
-
-    constructor(nombre, email, fidelidad) {
-      super(nombre, email);
-      this.#fidelidad = fidelidad;
-    }
-
-    mostrarInfo() {
-      console.log(
-        "Nombre: " +
-          this.nombre +
-          "\nEmail: " +
-          this.email +
-          "\nFidelidad: " +
-          this.#fidelidad,
-      );
-    }
-    set fidelidad(num) {
-      if (1 <= num && num <= 5) {
-        this.#fidelidad = num;
-      }
-    }
-  }
-
-  class Administrador extends Usuario {
-    constructor(nombre, email) {
-      super(nombre, email);
-    }
-    mostrarInfo() {
-      console.log("Nombre: " + this.nombre + "\nEmail: " + this.email);
-    }
-    crear(nombre, email) {
-      let c = new Cliente(nombre, email, 1);
-      return c;
-    }
-    editar(cliente, fidelidad) {
-      cliente.fidelidad = fidelidad;
-    }
-    eliminar() {
-      return null;
-    }
-  }
-  let admin = new Administrador("Pedro", "pedro@gmail.com");
-  let c = admin.crear("juan", "juan@hotmail.com");
-  c.mostrarInfo();
-  admin.editar(c, 4);
-  c.mostrarInfo();
-};
-
-const ex15 = () => {
-  class Usuario {
-    nombre;
-    email;
-
-    constructor(nombre, email) {
-      this.nombre = nombre;
-      this.email = email;
-    }
-    mostrarInfo() {
-      console.log("Nombre: " + this.nombre + "\nEmail: " + this.email);
-    }
-  }
-
-  class Cliente extends Usuario {
-    #fidelidad;
-
-    constructor(nombre, email, fidelidad) {
-      super(nombre, email);
-      this.#fidelidad = fidelidad;
-    }
-
-    mostrarInfo() {
-      console.log(
-        "Nombre: " +
-          this.nombre +
-          "\nEmail: " +
-          this.email +
-          "\nFidelidad: " +
-          this.#fidelidad,
-      );
-    }
-    set fidelidad(num) {
-      if (1 <= num && num <= 5) {
-        this.#fidelidad = num;
-      }
-    }
-  }
-
-  class Administrador extends Usuario {
-    constructor(nombre, email) {
-      super(nombre, email);
-    }
-    mostrarInfo() {
-      console.log("Nombre: " + this.nombre + "\nEmail: " + this.email);
-    }
-    crear(nombre, email) {
-      let c = new Cliente(nombre, email, 1);
-      return c;
-    }
-    editar(cliente, fidelidad) {
-      cliente.fidelidad = fidelidad;
-    }
-    eliminar() {
-      return null;
-    }
-  }
-  let listaUsuarios = new Array();
-
-  listaUsuarios[0] = new Cliente("Juan", "Juan@hotmail.com", 5);
-  listaUsuarios[1] = new Administrador("Pedro", "Pedro@gmail.com");
-
-  listaUsuarios.forEach((element) => {
-    element.mostrarInfo();
-  });
-};
-
-const ex16 = () => {
-  class Empleado {
-    nombre;
-    sueldoBase;
-    constructor(nombre, sueldoBase = 0) {
-      this.nombre = nombre;
-      this.sueldoBase = sueldoBase;
-    }
-  }
-
-  class Programador extends Empleado {
-    lenguaje;
-    constructor(nombre, sueldoBase = 0, lenguaje = "JavaScript") {
-      super(nombre, sueldoBase);
-      this.lenguaje = lenguaje;
-    }
-
-    calcularSueldo() {
-      return this.sueldoBase * 1.1;
-    }
-  }
-
-  class ProgramadorSenior extends Programador {
-    constructor(nombre, sueldoBase = 0, lenguaje = "JavaScript") {
-      super(nombre, sueldoBase, lenguaje);
-    }
-
-    calcularSueldo() {
-      return super.calcularSueldo() + this.sueldoBase * 0.15;
-    }
-  }
-};
-
-const ex17 = () => {
-  class Cuenta {
-    #saldo;
-    constructor(saldo = 0) {
-      this.#saldo = saldo;
-    }
-
-    depositar(monto) {
-      if (typeof monto !== "number" || monto <= 0) {
-        console.log("Deposito rechazado: monto inválido");
-        return false;
-      }
-      this.#saldo += monto;
-      return true;
-    }
-
-    retirar(monto) {
-      if (typeof monto !== "number" || monto <= 0) {
-        console.log("Retiro rechazado: monto inválido");
-        return false;
-      }
-      if (monto > this.#saldo) {
-        console.log("Retiro rechazado: saldo insuficiente");
-        return false;
-      }
-      this.#saldo -= monto;
-      return true;
-    }
-
-    retirarSinValidar(monto) {
-      this.#saldo -= monto;
-      return true;
-    }
-
-    transferir(destCuenta, monto) {
-      if (!(destCuenta instanceof Cuenta)) {
-        console.log("Transferencia rechazada: destinatario inválido");
-        return false;
-      }
-      if (!this.retirar(monto)) return false;
-      destCuenta.depositar(monto);
-      return true;
-    }
-
-    get saldo() {
-      return Number(this.#saldo.toFixed(2));
-    }
-  }
-
-  class CuentaAhorro extends Cuenta {
-    constructor(saldo = 0) {
-      super(saldo);
-    }
-
-    retirar(monto) {
-      if (typeof monto !== "number" || monto <= 0) {
-        console.log("Retiro rechazado: monto inválido");
-        return false;
-      }
-      if (monto > this.saldo) {
-        console.log(
-          "Retiro rechazado: no se permite sobregiro en CuentaAhorro",
-        );
-        return false;
-      }
-      return super.retirar(monto);
-    }
-  }
-
-  class CuentaCorriente extends Cuenta {
-    #limiteDescubierto;
-    constructor(saldo = 0, limiteDescubierto = 500) {
-      super(saldo);
-      if (
-        typeof limiteDescubierto !== "number" ||
-        Number.isNaN(limiteDescubierto) ||
-        limiteDescubierto < 0
-      ) {
-        throw new TypeError("limiteDescubierto debe ser un número >= 0");
-      }
-      this.#limiteDescubierto = limiteDescubierto;
-    }
-
-    retirar(monto) {
-      if (typeof monto !== "number" || monto <= 0) {
-        console.log("Retiro rechazado: monto inválido");
-        return false;
-      }
-      const disponible = this.saldo + this.#limiteDescubierto;
-      if (monto > disponible) {
-        console.log("Retiro rechazado: excede límite de sobregiro");
-        return false;
-      }
-
-      return super.retirarSinValidar(monto);
-    }
-
-    get limiteDescubierto() {
-      return this.#limiteDescubierto;
-    }
-  }
-};
-
-const ex18 = () => {
-  class Carrito {
-    items = [];
-
-    static _precioNumero(producto) {
-      let p = producto?.precio;
-      if (typeof p === "string") {
-        p = p.replace(/[^\d.-]/g, "");
-      }
-      const n = parseFloat(p);
-      return Number.isFinite(n) ? n : NaN;
-    }
-
-    agregarProducto(producto, cantidad = 1) {
-      if (
-        !producto ||
-        (typeof producto.nombre !== "string" &&
-          typeof producto.nombre !== "function")
-      ) {
-        console.log("Producto inválido");
-        return false;
-      }
-      const nombre =
-        typeof producto.nombre === "function"
-          ? producto.nombre()
-          : producto.nombre;
-      const precioNum = Carrito._precioNumero(producto);
-      if (Number.isNaN(precioNum) || precioNum < 0) {
-        console.log("Precio inválido en el producto:", nombre);
-        return false;
-      }
-      if (typeof cantidad !== "number" || cantidad <= 0) {
-        console.log("Cantidad inválida");
-        return false;
-      }
-
-      const existente = this.items.find(
-        (it) => it.producto === producto || it.producto.nombre === nombre,
-      );
-      if (existente) {
-        existente.cantidad += cantidad;
-      } else {
-        this.items.push({ producto, cantidad });
-      }
-      return true;
-    }
-
-    calcularTotal() {
-      const total = this.items.reduce((acc, it) => {
-        const precio = Carrito._precioNumero(it.producto);
-        return acc + precio * it.cantidad;
-      }, 0);
-      return Number(total.toFixed(2));
-    }
-
-    mostrarResumen() {
-      if (this.items.length === 0) {
-        console.log("Carrito vacío");
-        return;
-      }
-      console.log("Resumen del carrito:");
-      this.items.forEach((it) => {
-        const nombre = it.producto.nombre;
-        const precio = Carrito._precioNumero(it.producto);
-        const subtotal = (precio * it.cantidad).toFixed(2);
-        console.log(
-          `${nombre} x ${it.cantidad} — $${precio.toFixed(2)} c/u — Subtotal: $${subtotal}`,
-        );
-      });
-      console.log("Total: $" + this.calcularTotal().toFixed(2));
-    }
-
-    vaciar() {
-      this.items = [];
-    }
-  }
-};
-
-const ex19 = () => {
-  class Notificacion {
-    constructor(mensaje = "") {
-      if (typeof mensaje !== "string")
-        throw new TypeError("mensaje debe ser una cadena");
-      this.mensaje = mensaje;
-    }
-
-    enviar() {
-      throw new Error("Método enviar() debe ser implementado por la subclase");
-    }
-  }
-
-  class Email extends Notificacion {
-    constructor(destinatario, asunto, mensaje) {
-      super(mensaje);
-      if (typeof destinatario !== "string" || typeof asunto !== "string") {
-        throw new TypeError("destinatario y asunto deben ser cadenas");
-      }
-      this.destinatario = destinatario;
-      this.asunto = asunto;
-    }
-
-    enviar() {
-      console.log(
-        `Email -> Para: ${this.destinatario} | Asunto: ${this.asunto} | Mensaje: ${this.mensaje}`,
-      );
-      return true;
-    }
-  }
-
-  class SMS extends Notificacion {
-    constructor(telefono, mensaje) {
-      super(mensaje);
-      if (typeof telefono !== "string")
-        throw new TypeError("telefono debe ser una cadena");
-      this.telefono = telefono;
-    }
-
-    enviar() {
-      console.log(`SMS -> Para: ${this.telefono} | Mensaje: ${this.mensaje}`);
-      return true;
-    }
-  }
-
-  class Push extends Notificacion {
-    constructor(deviceId, mensaje) {
-      super(mensaje);
-      if (typeof deviceId !== "string")
-        throw new TypeError("deviceId debe ser una cadena");
-      this.deviceId = deviceId;
-    }
-
-    enviar() {
-      console.log(
-        `Push -> Dispositivo: ${this.deviceId} | Mensaje: ${this.mensaje}`,
-      );
-      return true;
-    }
-  }
-
-  const procesarNotificaciones = (lista) => {
-    if (!Array.isArray(lista))
-      throw new TypeError("Se esperaba un array de notificaciones");
-    for (const n of lista) {
-      if (!(n instanceof Notificacion)) {
-        console.log("Elemento ignorado: no es una Notificacion", n);
-        continue;
-      }
-      try {
-        n.enviar();
-      } catch (err) {
-        console.log("Error al enviar notificación:", err.message);
-      }
-    }
-  };
-};
+document.addEventListener('DOMContentLoaded', () => {
+    console.log("DOM completamente cargado y listo para manipulación.");
+
+    // --- 3. Seleccionar el primer elemento <h2> del documento y muestra su texto en la consola
+    const primerH2 = document.querySelector('h2');
+    if (primerH2) {
+        console.log(`[3] Texto del primer <h2>: ${primerH2.textContent}`);
+    }
+
+    // --- 4. Cambiar el contenido de todos los párrafos <p> para que diga: "Texto actualizado dinámicamente"
+    const parrafos = document.querySelectorAll('p');
+    parrafos.forEach(p => {
+        p.textContent = "Texto actualizado dinámicamente";
+    });
+    console.log("[4] Contenido de todos los párrafos <p> actualizado.");
+
+    // --- 5. Seleccionar la primera imagen del documento y cambia sus atributos src y alt
+    const primeraImagen = document.querySelector('img');
+    if (primeraImagen) {
+        primeraImagen.src = "nueva_imagen.jpg"; // Asegúrate de tener esta imagen o usa una URL real
+        primeraImagen.alt = "Descripción de la nueva imagen";
+        console.log(`[5] Atributos 'src' y 'alt' de la primera imagen actualizados.`);
+    }
+
+    // --- 6. Agregar la clase "resaltado" a todos los elementos <li> y elimina la clase "oculto" si la tienen
+    const listasItems = document.querySelectorAll('li');
+    listasItems.forEach(li => {
+        li.classList.add('resaltado');
+        li.classList.remove('oculto');
+    });
+    console.log("[6] Clases 'resaltado' agregadas y 'oculto' eliminadas de todos los <li>.");
+
+    // --- 7. Seleccionar un <ul> por su id y muestra en consola el texto de cada hijo <li> usando un bucle for...of
+    const listaColores = document.getElementById('lista-colores');
+    if (listaColores) {
+        console.log("[7] Recorriendo elementos de la lista 'lista-colores':");
+        for (const listItem of listaColores.children) {
+            // Se verifica si el elemento es un <li>, aunque `children` suele devolver solo elementos
+            if (listItem.tagName === 'LI') {
+                console.log(`- ${listItem.textContent}`);
+            }
+        }
+    }
+
+    // --- 8. Para cada <div> del documento, cambiar su color de fondo a un color diferente (por ejemplo, usando un array de colores)
+    const divs = document.querySelectorAll('div');
+    const colores = ['#f0f8ff', '#e6e6fa', '#ffe4e1', '#f0fff0']; // Array de colores suaves
+    divs.forEach((div, index) => {
+        const color = colores[index % colores.length]; // Usa el módulo para ciclar los colores
+        div.style.backgroundColor = color;
+        console.log(`[8] Fondo del <div> ${index + 1} cambiado a ${color}.`);
+    });
+
+    // --- 9. Crear un nuevo elemento <p> con texto "Elemento insertado con JS" y agrégalo al final del body
+    const nuevoParrafo = document.createElement('p');
+    nuevoParrafo.textContent = "Elemento insertado con JS";
+    document.body.appendChild(nuevoParrafo);
+    console.log("[9] Nuevo <p> agregado al final del <body>.");
+
+    // --- 10. Crear un nuevo <h3> y colócalo antes del primer <p> existente del documento
+    const nuevoH3 = document.createElement('h3');
+    nuevoH3.textContent = "Nuevo título H3 antes del primer párrafo";
+    const primerParrafoExistente = document.querySelector('p');
+    if (primerParrafoExistente) {
+        document.body.insertBefore(nuevoH3, primerParrafoExistente);
+        console.log("[10] Nuevo <h3> insertado antes del primer <p>.");
+    }
+
+    // --- 11. Crear un <ul> y agrega 5 <li> con los textos "Elemento 1", "Elemento 2", ... "Elemento 5". Inserta la lista dentro de una <section> existente
+    const nuevaLista = document.createElement('ul');
+    for (let i = 1; i <= 5; i++) {
+        const li = document.createElement('li');
+        li.textContent = `Elemento ${i}`;
+        nuevaLista.appendChild(li);
+    }
+    const primeraSection = document.querySelector('section');
+    if (primeraSection) {
+        primeraSection.appendChild(nuevaLista);
+        console.log("[11] Nueva lista <ul> con 5 <li> insertada en la primera <section>.");
+    }
+
+    // --- 12. Seleccionar un párrafo y reemplázalo por un nuevo elemento <div> con texto "Párrafo reemplazado"
+    const parrafoAReemplazar = document.querySelector('section:nth-child(2) p');
+    const nuevoDivReemplazo = document.createElement('div');
+    nuevoDivReemplazo.textContent = "Párrafo reemplazado";
+    if (parrafoAReemplazar && parrafoAReemplazar.parentNode) {
+        parrafoAReemplazar.parentNode.replaceChild(nuevoDivReemplazo, parrafoAReemplazar);
+        console.log("[12] Un párrafo ha sido reemplazado por un nuevo <div>.");
+    }
+
+    // --- 13. Seleccionar el último elemento <p> y elimínalo del DOM
+    const contenedorParrafos = document.getElementById('contenedor-parrafos');
+    if (contenedorParrafos) {
+        const ultimoParrafo = contenedorParrafos.querySelector('p:last-child');
+        if (ultimoParrafo) {
+            ultimoParrafo.remove(); // Método moderno y simple
+            // Alternativa: ultimoParrafo.parentNode.removeChild(ultimoParrafo);
+            console.log("[13] Último <p> del contenedor 'contenedor-parrafos' eliminado.");
+        }
+    }
+
+    // --- 14. Vaciar por completo el contenido de un contenedor con id "contenido" sin borrar el contenedor
+    const contenedorAVaciar = document.getElementById('contenido-a-vaciar');
+    if (contenedorAVaciar) {
+        contenedorAVaciar.innerHTML = ''; // Método rápido para vaciar
+        // Alternativa con bucle: while(contenedorAVaciar.firstChild) { contenedorAVaciar.removeChild(contenedorAVaciar.firstChild); }
+        console.log("[14] Contenido del contenedor 'contenido-a-vaciar' vaciado.");
+    }
+
+    // --- 15. Clonar el primer <article> del documento y agrégalo al final del <main>
+    const primerArticle = document.querySelector('article');
+    const main = document.querySelector('main');
+    if (primerArticle && main) {
+        // true para clonación profunda (incluye hijos)
+        const articleClonado = primerArticle.cloneNode(true);
+        // Opcional: cambiar el ID o contenido del clon si lo tuviera, para evitar duplicados
+        main.appendChild(articleClonado);
+        console.log("[15] Primer <article> clonado y agregado al final de <main>.");
+    }
+
+    // --- 16. Seleccionar el primer <ul> y mueve su último <li> al principio de la lista
+    const lista16 = document.getElementById('lista-ejercicio-16');
+    if (lista16) {
+        const ultimoLi = lista16.lastElementChild;
+        if (ultimoLi) {
+            // insertBefore(elemento a mover, elemento de referencia)
+            lista16.insertBefore(ultimoLi, lista16.firstElementChild);
+            console.log("[16] Último <li> del <ul> movido al principio.");
+        }
+    }
+
+    // --- 17. Tomar todos los <p> dentro de un contenedor y reordenarlos alfabéticamente según su texto.
+    const contenedorParrafosOrdenar = document.getElementById('contenedor-parrafos-ordenar');
+    if (contenedorParrafosOrdenar) {
+        const parrafosOrdenar = contenedorParrafosOrdenar.querySelectorAll('p');
+
+        // 1. Convertir NodeList a Array
+        const parrafosArray = Array.from(parrafosOrdenar);
+
+        // 2. Ordenar el Array
+        parrafosArray.sort((a, b) => a.textContent.localeCompare(b.textContent));
+
+        // 3. Reinsertar los elementos en el DOM en el nuevo orden
+        parrafosArray.forEach(p => {
+            contenedorParrafosOrdenar.appendChild(p); // appendChild automáticamente lo mueve
+        });
+        console.log("[17] Párrafos dentro del contenedor 'contenedor-parrafos-ordenar' reordenados alfabéticamente.");
+    }
+
+    // --- 18. A cada <section> del documento, agregar un atributo data-index con el número de posición de la sección
+    const sections = document.querySelectorAll('section');
+    sections.forEach((section, index) => {
+        section.dataset.index = index + 1; // data-index="1", "2", etc.
+        console.log(`[18] <section> ${index + 1} con atributo data-index=${index + 1} añadido.`);
+    });
+
+    // --- 19. Contar cuántos nodos <div> hay en el documento y muestra el resultado en un nuevo <p> creado dinámicamente
+    const conteoDivs = document.querySelectorAll('div').length;
+    const parrafoConteo = document.createElement('p');
+    parrafoConteo.textContent = `[19] Número total de elementos <div> en el documento: ${conteoDivs}.`;
+    document.body.appendChild(parrafoConteo);
+    console.log(`[19] Conteo de <div>s: ${conteoDivs}. Resultado mostrado en un nuevo <p>.`);
+
+    // --- 20. Crear dinámicamente un elemento <ul> que contenga varios <li>, y dentro de cada <li> un <span> con texto "Nivel interno"
+    const listaDinamica = document.createElement('ul');
+    listaDinamica.id = 'lista-nivel-interno';
+    for (let i = 0; i < 3; i++) {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = "Nivel interno";
+        li.textContent = `Item ${i + 1}: `;
+        li.appendChild(span);
+        listaDinamica.appendChild(li);
+    }
+    document.body.appendChild(listaDinamica);
+    console.log("[20] Nueva lista <ul> con <li> y <span> internos creada y agregada.");
+
+
+    // --- 21. Crear 3 nuevos párrafos dentro de un div con id "contenedor". Luego elimina el segundo párrafo
+    const contenedor = document.getElementById('contenedor');
+    if (contenedor) {
+        // Crear 3 párrafos (ya existen algunos, pero crearemos 3 más)
+        const p1 = document.createElement('p'); p1.textContent = "Nuevo Párrafo 1.";
+        const p2 = document.createElement('p'); p2.textContent = "Nuevo Párrafo 2 (a eliminar).";
+        const p3 = document.createElement('p'); p3.textContent = "Nuevo Párrafo 3.";
+
+        contenedor.appendChild(p1);
+        contenedor.appendChild(p2);
+        contenedor.appendChild(p3);
+        
+        // Eliminar el segundo de los NUEVOS párrafos (el que dice "Nuevo Párrafo 2 (a eliminar).")
+        // O: Si se refiere al segundo párrafo de TODO el div (el que dice "Segundo párrafo, a eliminar."), ya fue eliminado en el HTML base. 
+        // Eliminaremos el p2 que acabamos de crear para seguir la instrucción literalmente.
+        p2.remove(); 
+        
+        console.log("[21] Se crearon 3 nuevos <p> y se eliminó el segundo de ellos.");
+    }
+    
+    // --- 22. Dentro de una <section>, crear un <h2> con texto "Título nuevo", agregar debajo un <p> con texto "Descripción generada", agregar una lista <ul> con 3 items y finalmente, eliminar el <h2> original de esa sección (si existía)
+    
+    // Usaremos la última <section>
+    const ultimaSection = document.querySelector('section:last-child');
+    if (ultimaSection) {
+        // 1. Crear un <h2> con texto "Título nuevo"
+        const nuevoH2_22 = document.createElement('h2');
+        nuevoH2_22.textContent = "Título nuevo";
+        ultimaSection.appendChild(nuevoH2_22);
+
+        // 2. Agregar debajo un <p> con texto "Descripción generada"
+        const nuevoP_22 = document.createElement('p');
+        nuevoP_22.textContent = "Descripción generada";
+        ultimaSection.appendChild(nuevoP_22);
+
+        // 3. Agregar una lista <ul> con 3 items
+        const nuevaLista_22 = document.createElement('ul');
+        for (let i = 1; i <= 3; i++) {
+            const li = document.createElement('li');
+            li.textContent = `Item de la lista ${i}`;
+            nuevaLista_22.appendChild(li);
+        }
+        ultimaSection.appendChild(nuevaLista_22);
+
+        // 4. Eliminar el <h2> original de esa sección (si existía)
+        // El <h2> original de la sección 3 no está definido en el HTML base, lo vamos a asumir como el primer <h2> encontrado en ella, o si la sección solo tiene un div, el h3 dentro del div (aunque se pide un h2).
+        // Si nos referimos al <h2> original de las secciones del HTML base (ej: Sección 1 o 2), lo buscamos.
+        // Vamos a eliminar el *primer* <h2> que encuentre dentro de la *primera* sección (para un ejemplo claro de eliminación).
+
+        const h2OriginalDeSection1 = document.querySelector('section:first-child h2');
+        if (h2OriginalDeSection1) {
+             h2OriginalDeSection1.remove(); // Elimina el <h2> original de la primera sección
+        }
+
+        console.log("[22] Elementos agregados a la última <section> y el <h2> original de la primera <section> eliminado como ejemplo.");
+    }
+
+    // --- 23. Crear un repositorio remoto en GitHub y subir tu repositorio local. Compartir URL y pdf con captura de pantalla de la salida del código de los archivos js y de la ejecución
+    // Esto es una tarea externa de configuración y no requiere código JS.
+
+});
 
