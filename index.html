@@ -3,91 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Actividad de Manipulación del DOM</title>
+    <title>Ejercicios DOM y JSON Separados</title>
     <style>
-        /* Estilos para el ejercicio 6 */
-        .resaltado {
-            background-color: yellow;
+        /* CSS para Ejercicio 5 (Modo Oscuro) */
+        .oscuro {
+            background-color: #333;
+            color: #f4f4f4;
+        }
+
+        /* CSS para Ejercicio 12 (Animación) */
+        .cuadrado {
+            width: 50px;
+            height: 50px;
+            background-color: royalblue;
+            position: relative;
+            transition: left 1s ease-in-out;
+        }
+        .mover {
+            left: 200px;
+        }
+
+        /* CSS para Ejercicio 8 (Validación) */
+        .error {
+            color: red;
+            font-size: 0.8em;
+            display: block;
+        }
+
+        /* CSS para Ejercicio 21 (Tareas) */
+        .completada {
+            color: green;
             font-weight: bold;
         }
-        /* Clase oculta para el ejercicio 6 */
-        .oculto {
-            display: none;
+        .pendiente {
+            color: orange;
         }
+
+        hr { margin: 20px 0; }
     </style>
 </head>
-<body>
+<body id="body">
+
+    <h1>Ejercicios de Manipulación del DOM y JSON</h1>
+    <p>Abre la consola del navegador (F12) para ver los resultados de los ejercicios 14, 15, 16, 17, 19 y 20.</p>
 
     <section>
-        <h2>Sección 1</h2>
-        <p>Párrafo dentro de la sección 1.</p>
-        <p>Otro párrafo dentro de la sección 1.</p>
-        <ul id="lista-ejercicio-11">
-            <li>Item existente 1</li>
-            <li>Item existente 2</li>
+        <h2>3 & 4. Cambio de Texto Alternado</h2>
+        <p id="textoDinamico">Texto original</p>
+        <button id="btnCambiarTexto">Cambiar / Alternar Texto</button>
+    </section>
+    <hr>
+
+    <section>
+        <h2>5. Modo Oscuro (Manipulación de Clases)</h2>
+        <button id="btnModoOscuro">Activar/Desactivar Modo Oscuro</button>
+    </section>
+    <hr>
+
+    <section>
+        <h2>6. Contador Interactivo</h2>
+        <button id="btnRestar">− </button>
+        <span id="contadorValor">0</span>
+        <button id="btnSumar">+</button>
+        <p id="contadorMensaje" style="color: red;"></p>
+    </section>
+    <hr>
+
+    <section>
+        <h2>7. Lista Dinámica</h2>
+        <input type="text" id="inputLista" placeholder="Nuevo elemento">
+        <button id="btnAgregarLi">Agregar</button>
+        <button id="btnEliminarUltimo">Eliminar Último</button>
+        <ul id="listaDinamica">
+            <li>Elemento inicial</li>
         </ul>
     </section>
+    <hr>
 
     <section>
-        <h2>Sección 2</h2>
-        <div id="contenido-a-vaciar">
-            <p>Este párrafo debe desaparecer.</p>
-            <div>Este div debe desaparecer.</div>
-            <span>Este span debe desaparecer.</span>
-        </div>
-        <p>Párrafo independiente de la sección 2.</p>
+        <h2>8. Validación de Formulario</h2>
+        <form id="formularioValidacion">
+            <label for="inputNombre">Nombre:</label>
+            <input type="text" id="inputNombre"><br><br>
+
+            <label for="inputCorreo">Correo:</label>
+            <input type="email" id="inputCorreo"><br><br>
+
+            <button type="submit">Validar</button>
+        </form>
     </section>
+    <hr>
 
     <section>
-        <div id="contenedor">
-            <h3>Título existente para el ejercicio 21</h3>
-            <p>Primer párrafo.</p>
-            <p>Segundo párrafo, a eliminar.</p>
-            <p>Tercer párrafo.</p>
+        <h2>9. Galería con Miniaturas</h2>
+        <div id="imagenPrincipal" style="width: 200px; height: 150px; border: 1px solid #ccc; margin-bottom: 10px; background-color: #eee; display: flex; align-items: center; justify-content: center;">
+            <img id="imgGrande" src="" alt="Imagen Grande" style="max-width: 100%; max-height: 100%; display: none;">
+            <span id="placeholderTexto">Clic en una miniatura</span>
+        </div>
+        <div id="miniaturas">
+            <img src="https://picsum.photos/id/1018/50/50" data-full="https://picsum.photos/id/1018/400/300" alt="Min 1" style="cursor: pointer;">
+            <img src="https://picsum.photos/id/1015/50/50" data-full="https://picsum.photos/id/1015/400/300" alt="Min 2" style="cursor: pointer;">
+            <img src="https://picsum.photos/id/1025/50/50" data-full="https://picsum.photos/id/1025/400/300" alt="Min 3" style="cursor: pointer;">
         </div>
     </section>
+    <hr>
 
-    <main>
-        <article>
-            <h3>Artículo 1</h3>
-            <p>Contenido del primer artículo.</p>
-        </article>
-        <article>
-            <h3>Artículo 2</h3>
-            <p>Contenido del segundo artículo.</p>
-        </article>
-    </main>
+    <section>
+        <h2>10. Tabla Dinámica</h2>
+        <button id="btnGenerarTabla">Generar Tabla de Productos</button>
+        <div id="contenedorTabla"></div>
+    </section>
+    <hr>
 
-    <img id="imagen-ejercicio-5" src="original.jpg" alt="Imagen original">
-
-    <ul id="lista-colores">
-        <li>Rojo</li>
-        <li>Verde</li>
-        <li>Azul</li>
-    </ul>
-
-    <div id="contenedor-parrafos">
-        <p>Párrafo 1.</p>
-        <p>Párrafo 2, el último a eliminar.</p>
-    </div>
-
-    <div id="contenedor-lista-ejercicio-16">
-        <ul id="lista-ejercicio-16">
-            <li>Item B</li>
-            <li>Item A</li>
-            <li>Item C</li>
+    <section>
+        <h2>11. Delegación de Eventos (Eliminar Lista)</h2>
+        <ul id="listaDelegacion">
+            <li>Item 1 (Clic para eliminar)</li>
+            <li>Item 2 (Clic para eliminar)</li>
+            <li>Item 3 (Clic para eliminar)</li>
         </ul>
-    </div>
+    </section>
+    <hr>
 
-    <div id="contenedor-parrafos-ordenar">
-        <p>Párrafo Z</p>
-        <p>Párrafo A</p>
-        <p>Párrafo M</p>
-        <p>Párrafo X</p>
-    </div>
+    <section>
+        <h2>12. Animación con DOM y CSS</h2>
+        <button id="btnMover">Mover Cuadrado</button>
+        <button id="btnReiniciar">Reiniciar Posición</button>
+        <div id="cuadradoAnimacion" class="cuadrado"></div>
+    </section>
+    <hr>
 
-    <script src="EjercicioTeoria.js"></script>
+    <section>
+        <h2>13. Interfaz CRUD de Usuarios</h2>
+        <form id="formularioCRUD">
+            <input type="text" id="crudNombre" placeholder="Nombre" required>
+            <input type="number" id="crudEdad" placeholder="Edad" required>
+            <button type="submit">Añadir Usuario</button>
+        </form>
+        <table border="1" style="width: 100%; margin-top: 10px;">
+            <thead>
+                <tr><th>Nombre</th><th>Edad</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tablaCRUD">
+                </tbody>
+        </table>
+    </section>
+    <hr>
 
+    <section>
+        <h2>14-22. Ejercicios JSON y LocalStorage</h2>
+
+        <p id="jsonParseResultado">Aquí se mostrará el valor parseado (Ej. 15).</p>
+
+        <h3>Ej. 16: Nombres de Productos desde JSON</h3>
+        <ul id="listaProductosJSON"></ul>
+
+        <h3>Ej. 17: Datos de Usuario de LocalStorage</h3>
+        <p id="localStorageUsuario"></p>
+
+        <h3>Ej. 18: Tabla de Libros desde JSON</h3>
+        <div id="tablaLibrosContenedor"></div>
+
+        <h3>Ej. 20: Input a JSON en Consola</h3>
+        <input type="text" id="inputNombre20" placeholder="Escribe tu nombre">
+        <button id="btnGuardarNombre">Guardar y Mostrar JSON</button>
+
+        <h3>Ej. 21: Lista de Tareas desde JSON</h3>
+        <ul id="listaTareas"></ul>
+
+        <h3>Ej. 22: Simulador de Perfil</h3>
+        <form id="formularioPerfil">
+            <input type="text" id="perfilNombre" placeholder="Nombre" required>
+            <input type="number" id="perfilEdad" placeholder="Edad" required>
+            <input type="text" id="perfilPais" placeholder="País" required>
+            <button type="submit">Guardar Perfil</button>
+        </form>
+        <div id="perfilGuardado" style="border: 1px solid blue; padding: 10px; margin-top: 10px;">
+            </div>
+    </section>
+
+    <script src="script.js"></script>
 </body>
 </html>
 
